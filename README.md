@@ -1,6 +1,6 @@
 # PassGuard: Password Strength Checker
 
-PassGuard is a Python-based command-line application that checks password strength and provides suggestions to help users create stronger passwords.
+PassGuard is a Python-based command-line application that evaluates password strength, estimates password entropy, detects common and predictable password patterns, and provides suggestions to help users create stronger passwords.
 
 ## Features
 
@@ -10,14 +10,18 @@ PassGuard is a Python-based command-line application that checks password streng
 - Calculates a password strength score.
 - Classifies passwords as Weak, Medium, or Strong.
 - Provides suggestions for improving weak passwords.
-- Hides password input using Python's getpass module.
-- Does not display or store the password entered by the user.
+- Hides password input and does not intentionally store passwords.
+- Estimates password entropy in bits.
+- Detects common passwords and predictable words.
+- Identifies keyboard sequences, repeated characters, and year patterns.
+- Includes automated tests using pytest.
 
 ## Technologies Used
 
 - Python 3.13
 - Visual Studio Code
 - Python Virtual Environment
+- pytest (automated testing)
 
 ## How to Run PassGuard
 
@@ -31,6 +35,14 @@ PassGuard is a Python-based command-line application that checks password streng
 5. Enter a sample password when prompted.
 6. Review the password strength and improvement suggestions.
 
+## Running Automated Tests
+
+To run the automated tests, enter the following command in your terminal:
+
+    pytest -v
+
+PassGuard includes 9 automated tests covering password strength, entropy, common passwords, keyboard sequences, repeated characters, and year patterns.
+
 ## Example Results
 
 Weak password:
@@ -40,6 +52,12 @@ Weak password:
 Strong password:
 - Input: RiverStone2027@Secure
 - Result: Strong
+- Warning: Year pattern detected.
+
+Medium password:
+- Input: Password2024!
+- Result: Medium
+- Warnings: Common word detected; year pattern detected.
 
 ## Privacy and Security
 
@@ -51,4 +69,4 @@ This project is designed for local password-strength checking and educational pu
 
 ## Author
 
-Developed as part of the SkillMe Cybersecurity Internship Week 1 assignment.
+Developed as part of the SkillMe Cybersecurity Internship (Weeks 1 and 2).
